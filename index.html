@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site temporairement indisponible</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg-1: #0b1020;
+        --bg-2: #141d3d;
+        --accent: #79f2ff;
+        --accent-2: #ff7ae6;
+        --accent-3: #ffe66b;
+        --text: #f4f6ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: radial-gradient(circle at top, var(--bg-2), var(--bg-1));
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      .aurora {
+        position: absolute;
+        inset: -30% 0 0 0;
+        background: radial-gradient(circle at 20% 20%, rgba(121, 242, 255, 0.4), transparent 60%),
+          radial-gradient(circle at 80% 10%, rgba(255, 122, 230, 0.35), transparent 55%),
+          radial-gradient(circle at 50% 60%, rgba(255, 230, 107, 0.2), transparent 70%);
+        filter: blur(40px);
+        animation: drift 18s ease-in-out infinite alternate;
+        z-index: 0;
+      }
+
+      @keyframes drift {
+        0% {
+          transform: translate3d(-5%, -5%, 0) scale(1);
+        }
+        100% {
+          transform: translate3d(5%, 8%, 0) scale(1.1);
+        }
+      }
+
+      .stars {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px);
+        background-size: 140px 140px;
+        opacity: 0.15;
+        animation: twinkle 6s linear infinite;
+        z-index: 0;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.12;
+        }
+        50% {
+          opacity: 0.22;
+        }
+      }
+
+      .card {
+        position: relative;
+        z-index: 1;
+        width: min(92vw, 720px);
+        padding: clamp(2rem, 3vw, 3.5rem);
+        border-radius: 28px;
+        background: rgba(16, 23, 46, 0.82);
+        border: 1px solid rgba(121, 242, 255, 0.2);
+        box-shadow: 0 25px 70px rgba(10, 16, 40, 0.55);
+        backdrop-filter: blur(14px);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(121, 242, 255, 0.15);
+        color: var(--accent);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        font-size: 0.9rem;
+      }
+
+      .badge span {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px var(--accent);
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.7;
+        }
+        50% {
+          transform: scale(1.5);
+          opacity: 1;
+        }
+      }
+
+      h1 {
+        margin: 1.2rem 0 0.8rem;
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+
+      p {
+        margin: 0 0 1.2rem;
+        line-height: 1.6;
+        font-size: 1.05rem;
+        color: rgba(244, 246, 255, 0.82);
+      }
+
+      .status {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+
+      .status-card {
+        flex: 1 1 180px;
+        padding: 1rem 1.2rem;
+        border-radius: 18px;
+        background: rgba(121, 242, 255, 0.08);
+        border: 1px solid rgba(121, 242, 255, 0.2);
+      }
+
+      .status-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 0.95rem;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .status-card span {
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+
+      .progress {
+        margin-top: 1.8rem;
+        height: 8px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+        border-radius: 999px;
+        transition: width 0.4s ease;
+      }
+
+      .tips {
+        margin-top: 1.6rem;
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+      }
+
+      .tips strong {
+        color: var(--accent-3);
+      }
+
+      .orbit {
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        animation: spin 16s linear infinite;
+        z-index: 0;
+      }
+
+      .orbit::after {
+        content: "";
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--accent-2);
+        box-shadow: 0 0 25px rgba(255, 122, 230, 0.7);
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .footer {
+        margin-top: 2rem;
+        font-size: 0.95rem;
+        color: rgba(244, 246, 255, 0.6);
+      }
+
+      .footer a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      @media (max-width: 600px) {
+        .status {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+
+    <main class="card" role="status" aria-live="polite">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="badge">
+        <span></span>
+        Maintenance en cours
+      </div>
+      <h1>Notre site revient très vite ✨</h1>
+      <p>
+        Nous peaufinnons une mise à jour spectaculaire pour vous offrir une expérience encore plus fluide et lumineuse.
+        Pendant ce temps, nos équipes veillent au bon déroulement de la maintenance.
+      </p>
+
+      <div class="status">
+        <div class="status-card">
+          <h3>État</h3>
+          <span id="status-text">Synchronisation...</span>
+        </div>
+        <div class="status-card">
+          <h3>Retour estimé</h3>
+          <span id="eta">Calcul en cours</span>
+        </div>
+        <div class="status-card">
+          <h3>Progression</h3>
+          <span id="progress-value">0%</span>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="true">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="tips">
+        <strong>Astuce :</strong>
+        <span id="tip-text">Profitez-en pour préparer votre prochaine visite.</span>
+      </div>
+
+      <div class="footer">
+        Besoin d'aide ? Contactez-nous via <a href="mailto:support@example.com">support@example.com</a>.
+      </div>
+    </main>
+
+    <script>
+      const statuses = [
+        "Optimisation des serveurs",
+        "Synchronisation des données",
+        "Ajout des dernières nouveautés",
+        "Finalisation des tests",
+      ];
+
+      const tips = [
+        "Ajoutez cette page en favori pour revenir rapidement.",
+        "Suivez-nous sur les réseaux sociaux pour les annonces.",
+        "Préparez votre liste de souhaits pendant la maintenance.",
+        "Merci pour votre patience, vous êtes incroyable !",
+      ];
+
+      const statusText = document.getElementById("status-text");
+      const eta = document.getElementById("eta");
+      const progressValue = document.getElementById("progress-value");
+      const progressBar = document.getElementById("progress-bar");
+      const tipText = document.getElementById("tip-text");
+
+      let progress = 12;
+
+      const updateStatus = () => {
+        const now = new Date();
+        const future = new Date(now.getTime() + 45 * 60000);
+        eta.textContent = future.toLocaleTimeString("fr-FR", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+
+        const statusIndex = Math.floor(Math.random() * statuses.length);
+        statusText.textContent = statuses[statusIndex];
+
+        const tipIndex = Math.floor(Math.random() * tips.length);
+        tipText.textContent = tips[tipIndex];
+      };
+
+      const updateProgress = () => {
+        progress += Math.floor(Math.random() * 6) + 4;
+        if (progress > 96) {
+          progress = 12;
+        }
+        progressValue.textContent = `${progress}%`;
+        progressBar.style.width = `${progress}%`;
+      };
+
+      updateStatus();
+      updateProgress();
+
+      setInterval(updateStatus, 6000);
+      setInterval(updateProgress, 2400);
+    </script>
+  </body>
+</html>
